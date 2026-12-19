@@ -2,11 +2,13 @@
 
 **Nmap Scan Manager & Visualization Dashboard**
 
+[**Open the interactive demo ↗**](https://ch-akshay-pixel.github.io/nmap-scan-manager-dashboard/) · [Run locally](#quick-start-with-docker-compose) · [Review scan safeguards](#scan-policy)
+
 PortScope helps you read Nmap results and track services in an authorized home lab. Select a scan to see which devices responded, which ports were open and which services Nmap recognized.
 
 **React · Vite · Tailwind CSS · Recharts · Lucide · FastAPI · Pydantic · SQLAlchemy · PostgreSQL / SQLite**
 
-![PortScope showing six fictional lab hosts and 21 open ports](docs/dashboard.png)
+[![PortScope showing six fictional lab hosts and 21 open ports](docs/dashboard.png)](https://ch-akshay-pixel.github.io/nmap-scan-manager-dashboard/)
 
 ## Try the demo first
 

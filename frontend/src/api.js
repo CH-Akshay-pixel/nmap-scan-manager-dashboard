@@ -1,3 +1,7 @@
+import { makeDemoApi } from "./demo"
+
+export const isPublicDemo = import.meta.env.MODE === "demo"
+
 export const profiles = {
   quick_tcp: { title: "Quick TCP", note: "Check the 100 most common TCP ports." },
   service_version: { title: "Service & version", note: "Identify services on the 50 most common TCP ports." },
@@ -18,7 +22,7 @@ async function request(path, method = "GET", data) {
   return result
 }
 
-export const api = {
+export const api = isPublicDemo ? makeDemoApi(import.meta.env.VITE_PORTSCOPE_SAMPLE) : {
   summary: () => Promise.all([request("stats"), request("scans")]),
   details: id => request("scans/" + id),
   remove: id => request("scans/" + id, "DELETE"),

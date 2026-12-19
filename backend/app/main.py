@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Nmap Scan Manager & Visualization Dashboard", lifespan=lifespan)
+app = FastAPI(title="PortScope | Nmap Scan Manager", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 

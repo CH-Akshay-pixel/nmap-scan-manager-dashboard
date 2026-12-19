@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { BookOpen, ChevronRight, FlaskConical, LoaderCircle, Monitor, Radar, ShieldCheck, Trash2, X } from "lucide-react"
-import { formatTime, profiles, serviceName } from "../api"
+import { formatTime, isPublicDemo, profiles, serviceName } from "../api"
 import { DemoBadge, Status } from "./History"
 
 export function Dialog({ title, icon: Icon, close, locked, children, drawer }) {
@@ -123,7 +123,9 @@ export function Guide({ close }) {
     <Dialog title="Lab guide" icon={BookOpen} close={close}>
       <div className="dialog-body guide">
         <section><h3>1. Start with the sample</h3>
-          <p>Choose Load Demo Scan to save a fictional Nmap report. Look for six active hosts, 21 open ports and SSH as the most frequent service.</p></section>
+          <p>{isPublicDemo
+            ? "The demo starts with a fictional Nmap report. Load another copy to see how repeated scans change the totals. Reload the page to reset."
+            : "Choose Load Demo Scan to save a fictional Nmap report. Look for six active hosts, 21 open ports and SSH as the most frequent service."}</p></section>
         <section><h3>2. Read the results</h3>
           <p>Select a row in scan history to expand a host. An open port means a service was reachable during that scan. Verify the service and who needs access before treating it as a security issue.</p></section>
         <section><h3>3. Understand the totals</h3>

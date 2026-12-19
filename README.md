@@ -1,12 +1,18 @@
-# Nmap Scan Manager & Visualization Dashboard
+# PortScope
 
-A local, single-user dashboard for learning how to read Nmap results and track services on an authorized home lab. Run a fixed scan against one device, review the open ports, and revisit the saved results. A built-in demo works without Nmap.
+**Nmap Scan Manager & Visualization Dashboard**
+
+PortScope helps you read Nmap results and track services in an authorized home lab. Select a scan to see which devices responded, which ports were open and which services Nmap recognized.
 
 **React · Vite · Tailwind CSS · Recharts · Lucide · FastAPI · Pydantic · SQLAlchemy · PostgreSQL / SQLite**
 
-![Dashboard with three localhost checks and a synthetic lab report](docs/dashboard.png)
+![PortScope showing six fictional lab hosts and 21 open ports](docs/dashboard.png)
 
 ## Try the demo first
+
+The public demo opens with six fictional hosts. You can expand a host, inspect its services, add a second copy of the sample or delete a scan. Refresh to start over. The demo runs entirely in your browser. It has no live scanner or database connection.
+
+### Reproduce the demo locally
 
 1. Start the app using one of the options below. Open [the dashboard](http://127.0.0.1:5173).
 2. Click **Load Demo Scan**. A fresh database now has one synthetic scan, six active hosts and 21 open port observations. SSH appears six times.
@@ -160,6 +166,10 @@ Tests use a temporary SQLite database and mock the subprocess. They never scan a
 | `frontend/src/components/` | Charts, cards, history and scan dialogs |
 | `frontend/src/api.js` | Same-origin API client |
 | `scripts/` | Local setup and verification |
+
+## Static portfolio build
+
+With the manual dependencies installed, run `.venv/bin/python scripts/build_pages.py` from the repository root. The script processes the synthetic XML in a fresh in-memory database and builds a static site in `frontend/dist-pages/`. The public demo uses the same React components as the local application. Only the sample data and static assets go to the root of the `gh-pages` branch. Keep the FastAPI service local.
 
 ## Portfolio summary
 

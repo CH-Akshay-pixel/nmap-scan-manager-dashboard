@@ -32,8 +32,8 @@ header { @apply border-b border-rule; background:#10121b; }
   display:flex; align-items:center;
 }
 .topbar { min-height:74px; }
-.brand { gap:10px; font-size:19px; font-weight:750; letter-spacing:-.75px; }
-.brand span span { color:#dce0f0; }
+.brand { gap:9px; font-size:22px; font-weight:720; letter-spacing:-.75px; }
+.brand span span { color:var(--color-accent); }
 nav { height:74px; gap:30px; margin-left:clamp(42px, 6vw, 102px); }
 nav button { position:relative; gap:8px; height:100%; font-size:14px; font-weight:500; color:var(--color-dim); }
 nav button:hover, .iconbtn:hover { color:white; }

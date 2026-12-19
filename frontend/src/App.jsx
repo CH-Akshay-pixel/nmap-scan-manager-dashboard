@@ -1,23 +1,24 @@
 import { useEffect, useState } from "react"
 import {
-  BookOpen, CircleAlert, FlaskConical, History as Clock, LayoutDashboard, LoaderCircle,
+  BookOpen, CircleAlert, Code2, FlaskConical, History as Clock, LayoutDashboard, LoaderCircle,
   Plus, RefreshCw, ShieldCheck, X,
 } from "lucide-react"
-import { api } from "./api"
+import { api, isPublicDemo } from "./api"
 import Metrics from "./components/Metrics"
 import Charts from "./components/Charts"
 import History from "./components/History"
 import { Guide, NewScan, ScanDetails } from "./components/Dialogs"
 
-const demoOnly = import.meta.env.VITE_DEMO_ONLY === "true"
+const repository = "https://github.com/CH-Akshay-pixel/nmap-scan-manager-dashboard"
+const demoOnly = isPublicDemo || import.meta.env.VITE_DEMO_ONLY === "true"
 
 function Header({ full, navigate, guide, refresh, online, busy }) {
   return (
     <header>
       <div className="wrap topbar">
         <button className="brand" onClick={() => navigate(false)}>
-          <img src="/radar.svg" width="36" height="36" alt="" />
-          <span>Nmap <span className="font-medium">Scan Manager</span></span>
+          <img src={import.meta.env.BASE_URL + "radar.svg"} width="36" height="36" alt="" />
+          <span>Port<span className="text-accent">Scope</span></span>
         </button>
         <nav aria-label="Main">
           <button aria-current={!full ? "page" : undefined} onClick={() => navigate(false)}>
@@ -30,11 +31,14 @@ function Header({ full, navigate, guide, refresh, online, busy }) {
         </nav>
         <div className="flex items-center gap-3.5 ml-auto">
           <span className={`connection ${online ? "online" : ""}`}>
-            <span className="dot" /> {online ? "API online" : "Connecting"}
+            <span className="dot" /> {isPublicDemo ? "Demo mode" : online ? "API online" : "Connecting"}
           </span>
-          <button className="iconbtn refresh" onClick={refresh} aria-label="Refresh dashboard" disabled={busy} title="Refresh dashboard">
+          {isPublicDemo ? (
+            <a className="iconbtn refresh" href={repository} target="_blank" rel="noopener noreferrer"
+              aria-label="View source on GitHub" title="View source on GitHub"><Code2 size={18} /></a>
+          ) : <button className="iconbtn refresh" onClick={refresh} aria-label="Refresh dashboard" disabled={busy} title="Refresh dashboard">
             <RefreshCw size={16} className={busy ? "animate-spin" : ""} />
-          </button>
+          </button>}
         </div>
       </div>
     </header>
@@ -143,7 +147,9 @@ export default function App() {
             showDetails={id => action(async () => open(await api.details(id)))} loadDemo={loadDemo} busy={busy} />
           <footer>
             <span><ShieldCheck size={15} />{demoOnly ? "Demo only · Live scans disabled" : "Authorized lab use only"}</span>
-            <span>{stats.demo_scans ? `Totals include ${stats.demo_scans} demo scan${stats.demo_scans === 1 ? "" : "s"}` : "No demo scans included"}</span>
+            {isPublicDemo ? <a className="link" href={repository} target="_blank" rel="noopener noreferrer">
+              <Code2 size={15} />View source on GitHub
+            </a> : <span>{stats.demo_scans ? `Totals include ${stats.demo_scans} demo scan${stats.demo_scans === 1 ? "" : "s"}` : "No demo scans included"}</span>}
           </footer>
         </> : busy && <div className="empty"><LoaderCircle className="animate-spin" />Loading scans…</div>}
       </main>

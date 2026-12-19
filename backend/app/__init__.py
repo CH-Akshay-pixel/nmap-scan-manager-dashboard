@@ -1,1 +1,1 @@
-"""Local Nmap scan manager."""
+"""PortScope, a local Nmap scan manager."""

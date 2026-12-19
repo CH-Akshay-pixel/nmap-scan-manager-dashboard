@@ -1,0 +1,1 @@
+"""Local Nmap scan manager."""

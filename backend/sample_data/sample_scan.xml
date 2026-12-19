@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- Synthetic lab fixture using RFC 5737 documentation addresses. -->
+<nmaprun scanner="nmap" version="7.95" xmloutputversion="1.05">
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.0.2.10" addrtype="ipv4" />
+    <hostnames>
+      <hostname name="gateway.lab" type="user" />
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="45" />
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" />
+        <service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="filtered" />
+      </port>
+      <port protocol="tcp" portid="53">
+        <state state="open" reason="syn-ack" />
+        <service name="domain" product="dnsmasq" version="2.90" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" />
+        <service name="http" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" />
+        <service name="https" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 6.x" accuracy="94" />
+    </os>
+  </host>
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.0.2.20" addrtype="ipv4" />
+    <hostnames>
+      <hostname name="web.lab" type="user" />
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="45" />
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" />
+        <service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="closed" />
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" />
+        <service name="http" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" />
+        <service name="https" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack" />
+        <service name="http" product="Caddy" version="2.9.1" method="probed" conf="10" />
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 6.x" accuracy="94" />
+    </os>
+  </host>
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.0.2.30" addrtype="ipv4" />
+    <hostnames>
+      <hostname name="files.lab" type="user" />
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="46" />
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" />
+        <service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="closed" />
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" />
+        <service name="http" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" />
+        <service name="https" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 6.x" accuracy="94" />
+    </os>
+  </host>
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.0.2.40" addrtype="ipv4" />
+    <hostnames>
+      <hostname name="monitor.lab" type="user" />
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="46" />
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" />
+        <service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="closed" />
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" />
+        <service name="https" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="5432">
+        <state state="open" reason="syn-ack" />
+        <service name="postgresql" product="PostgreSQL" version="17.4" method="probed" conf="10" />
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 6.x" accuracy="94" />
+    </os>
+  </host>
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.0.2.50" addrtype="ipv4" />
+    <hostnames>
+      <hostname name="app.lab" type="user" />
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="45" />
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" />
+        <service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="closed" />
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" />
+        <service name="https" product="nginx" version="1.26.3" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="3306">
+        <state state="open" reason="syn-ack" />
+        <service name="mysql" product="MySQL" version="8.4.4" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="5432">
+        <state state="open" reason="syn-ack" />
+        <service name="postgresql" product="PostgreSQL" version="17.4" method="probed" conf="10" />
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 6.x" accuracy="94" />
+    </os>
+  </host>
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.0.2.60" addrtype="ipv4" />
+    <hostnames>
+      <hostname name="database.lab" type="user" />
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="46" />
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" />
+        <service name="ssh" product="OpenSSH" version="9.6p1" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="closed" />
+      </port>
+      <port protocol="tcp" portid="3306">
+        <state state="open" reason="syn-ack" />
+        <service name="mysql" product="MySQL" version="8.4.4" method="probed" conf="10" />
+      </port>
+      <port protocol="tcp" portid="5432">
+        <state state="open" reason="syn-ack" />
+        <service name="postgresql" product="PostgreSQL" version="17.4" method="probed" conf="10" />
+      </port>
+    </ports>
+    <os>
+      <osmatch name="Linux 6.x" accuracy="94" />
+    </os>
+  </host>
+  <host>
+    <status state="down" reason="no-response" />
+    <address addr="192.0.2.70" addrtype="ipv4" />
+  </host>
+  <runstats>
+    <finished exit="success" />
+    <hosts up="6" down="1" total="7" />
+  </runstats>
+</nmaprun>
